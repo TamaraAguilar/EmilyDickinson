@@ -37,15 +37,21 @@ function Reader({ poem }: { poem: Poem }) {
   const meanings = entries.flatMap(entry => entry.meanings.map(meaning => ({ meaning, part: entry.part })));
   const moreMeanings = meanings.slice(3);
 
+  function stopPronunciation() {
+    const recording = pronunciation.current;
+    pronunciation.current = null;
+    recording?.pause();
+  }
+
   useEffect(() => () => {
     definitionRequest.current?.abort();
-    pronunciation.current?.pause();
+    stopPronunciation();
   }, []);
   useEffect(() => { if (word) wordHeading.current?.focus(); }, [word]);
 
   async function selectWord(next: string) {
     definitionRequest.current?.abort();
-    pronunciation.current?.pause();
+    stopPronunciation();
     setPronunciationError(false);
     const controller = new AbortController();
     definitionRequest.current = controller;
@@ -61,7 +67,7 @@ function Reader({ poem }: { poem: Poem }) {
 
   function closeWord() {
     definitionRequest.current?.abort();
-    pronunciation.current?.pause();
+    stopPronunciation();
     setWord('');
     selectedWord.current?.focus();
   }
@@ -71,7 +77,7 @@ function Reader({ poem }: { poem: Poem }) {
     player.current?.contentWindow?.postMessage(
       JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), youtubeOrigin,
     );
-    pronunciation.current?.pause();
+    stopPronunciation();
     setPronunciationError(false);
     const recording = new Audio(audio);
     pronunciation.current = recording;
@@ -101,7 +107,7 @@ function Reader({ poem }: { poem: Poem }) {
     </article>
     <aside className="margin" aria-label="Reading tools">
       <ReadingPanel slug={poem.slug} video={video} player={player}
-        setVideo={next => { if (next) pronunciation.current?.pause(); setVideo(next); }} />
+        setVideo={next => { if (next) stopPronunciation(); setVideo(next); }} />
       <section className="tool-card word-card" aria-label="Word help">
         {!word ? <><h2>Word help</h2><p>Tap a word in the poem to look it up.</p></> : <>
           <div className="tool-heading">
