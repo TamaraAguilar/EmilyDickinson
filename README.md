@@ -43,6 +43,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). Run `npm run build` to check the production build. The app uses Next.js, React, and TypeScript with server-side API routes and requires no database.
 
+## Deployment
+
+Vercel builds each push to `main` automatically. When the build is ready, it goes live at the same [production URL](https://dickinson-journal.vercel.app/). Check build status in [Vercel Deployments](https://vercel.com/tamaras-projects-3982fa36/dickinson-journal/deployments).
+
 ## Sources
 
 - Poem text from [PoetryDB](https://poetrydb.org/).
