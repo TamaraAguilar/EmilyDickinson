@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent, ReactNode } from 'react';
 import type { Match } from '@/lib/types';
+import { displayPoemText } from '@/lib/poem-typography';
 
 export async function request<T>(url: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch(url, { signal });
@@ -142,8 +143,8 @@ export function PoemSearch() {
         {visibleMatches.map((match, index) => <li key={match.slug} role="presentation">
           <Link href={'/poems/' + match.slug} role="option" id={'poem-option-' + index}
             aria-selected={selected === index} onClick={choose}>
-            <strong>{match.title}</strong>
-            {match.firstLine.trim().toLowerCase() !== match.title.trim().toLowerCase() && <span>{match.firstLine}</span>}
+            <strong>{displayPoemText(match.title)}</strong>
+            {match.firstLine.trim().toLowerCase() !== match.title.trim().toLowerCase() && <span>{displayPoemText(match.firstLine)}</span>}
           </Link>
         </li>)}
       </ul>

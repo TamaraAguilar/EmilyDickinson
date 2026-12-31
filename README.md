@@ -1,5 +1,7 @@
 # Dickinson Journal
 
+[Read Dickinson Journal live](https://dickinson-journal.vercel.app/)
+
 A cozy, paper-textured reader for Emily Dickinson’s poetry. Find a poem, look up unfamiliar words without leaving the page, or listen to a reading alongside the text.
 
 ## Features

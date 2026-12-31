@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Definition, Poem, Reading } from '@/lib/types';
+import { displayPoemText } from '@/lib/poem-typography';
 import { PoemSearch, request, useReadingSound } from './workspace';
 
 type Load<T> = { loading: true } | { data: T } | { error: string };
@@ -89,11 +90,11 @@ function Reader({ poem }: { poem: Poem }) {
   return <div className={video ? 'reading-grid has-player' : 'reading-grid'}>
     <article className="paper poem-paper">
       <header className="page-heading">
-        <h1>{poem.title}</h1>
+        <h1>{displayPoemText(poem.title)}</h1>
         <p className="author">{poem.author}</p>
       </header>
       <div className="poem-text" aria-label="Poem text">
-        {poem.lines.map((line, index) => <div className="verse" key={index}>{line.split(words).map((part, offset) =>
+        {poem.lines.map((line, index) => <div className="verse" key={index}>{displayPoemText(line).split(words).map((part, offset) =>
           offset % 2 ? <button className="verse-word" key={offset}
             data-selected={word && markedWord === `${index}-${offset}` ? true : undefined}
             onClick={event => {
