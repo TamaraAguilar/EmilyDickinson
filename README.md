@@ -4,6 +4,12 @@
 
 A cozy, paper-textured reader for Emily Dickinson’s poetry. Find a poem, look up unfamiliar words without leaving the page, or listen to a reading alongside the text.
 
+## Why I built this
+
+I was just getting back into poetry when I read Greg Mattingly’s *Emily Dickinson as a Second Language: Demystifying the Poetry*. As someone who speaks English as a second language, I often wondered how a poem would sound read aloud, and I’d lose my place looking up unfamiliar words.
+
+That experience inspired me to build Dickinson Journal. I wanted a place where I could listen to a reading and look up a word without leaving the poem. I hope it helps other readers who speak English as a second language find their way into poetry, too.
+
 ## Features
 
 - **Live poem search** by title, first line, or words in the poem, with keyboard-selectable suggestions.
